@@ -1,0 +1,17 @@
+%% Diagrama Mermaid editável da arquitetura
+flowchart LR
+  subgraph IoT
+    S1[Sensor de Vibração]
+    S2[Sensor de Temperatura]
+    S3[Corrente do Spindle]
+  end
+  S1 -->|MQTT| Edge
+  S2 -->|MQTT| Edge
+  S3 -->|MQTT| Edge
+  Edge[Edge Gateway] --> Broker[(Broker/Kafka)]
+  Broker --> Stream[Streaming (Flink/Spark)]
+  Stream --> Lake[(Data Lake)]
+  Stream --> FS[Feature Store]
+  FS --> ML[Modelos IA]
+  ML --> API[Serviço/API]
+  API --> BI[Dashboard]
